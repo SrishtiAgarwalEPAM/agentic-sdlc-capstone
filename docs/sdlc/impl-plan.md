@@ -84,6 +84,7 @@ Topological order is enforced by the **Depends on** column: T-1 → T-2/T-4/T-6;
 
 - T-6: Complete
 - T-7: Complete
+- T-8: Complete
 
 ## Open questions
 
