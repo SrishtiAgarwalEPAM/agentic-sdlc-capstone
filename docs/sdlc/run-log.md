@@ -17,4 +17,4 @@
 | 3 Design Review | Design Reviewer | Blocked — owner decisions required | — | — | Re-reviewed after Architect update; DR-1/DR-2 remain Blockers. No planning or implementation; see docs/sdlc/design-review.md. |
 | 2 Architecture | Architect | Draft — awaiting human approval | — | — | Updated in response to design-review findings; Stage 3 re-review still has DR-1/DR-2 Blockers. |
 | 1 Requirements | Requirements Analyst | Draft — awaiting human approval | — | — | Reconciled to human-supplied practice-only contracts; supersedes conflicting prior requirements for this exercise. Downstream artifacts not yet updated. |
-| 1 Requirements | Requirements Analyst | Approved | pending | Human | Human approved reconciled practice-only requirements; non-specified timeouts, operational targets, and error-body schemas remain Not Found. |
+| 1 Requirements | Requirements Analyst | Approved | 04da671 | Human | Human approved reconciled practice-only requirements; non-specified timeouts, operational targets, and error-body schemas remain Not Found. |
