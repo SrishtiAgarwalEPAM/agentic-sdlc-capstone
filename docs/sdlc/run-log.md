@@ -24,8 +24,9 @@
 | 2 Architecture | Architect | Draft — revised for DR-1 | — | — | Updated in the Stage 3 blocker loop; awaits future review/gate. |
 | 3 Design Review | Design Reviewer | Draft — Blocked (DR-1 through DR-4 remain open) | — | Human | Human chose Not Found for the four contracts; resolution recorded in docs/sdlc/design-review.md. No planning permitted. |
 | 1 Requirements | Requirements Analyst | In progress — Round 2 (FINALIZE) | — | — | Human accepted intake defaults and explicitly authorized replacing only docs/sdlc/requirements.md with a Draft; see docs/sdlc/qa-log.md. |
-| 1 Requirements | Requirements Analyst | Approved | pending | Human | Human approved the reconciled requirements artifact for EPMCDMETST-77213. |
-| 2 Architecture | Architect | Pending | — | — | Awaiting Stage 1 commit and architecture invocation. |
+| 1 Requirements | Requirements Analyst | Approved | 17f001e | Human | Human approved the reconciled requirements artifact for EPMCDMETST-77213. |
+| 2 Architecture | Architect | Draft — awaiting human approval | — | — | Architecture produced; GitHub request-category accounting remains a human decision. Artifact: docs/sdlc/architecture.md |
+| 2 Architecture | Architect | Approved | 14a4c0f | Human | Human approved the architecture with the explicit split: no more than six API calls plus no more than two content fetches per run. |
 | 3 Design Review | Design Reviewer | Pending | — | — | — |
 | 4 Implementation Plan | Implementation Planner | Pending | — | — | — |
 | 5 Implementation | Implementer | Pending | — | — | — |
