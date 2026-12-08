@@ -20,3 +20,15 @@
 | 1 Requirements | Requirements Analyst | Approved | 04da671 | Human | Human approved reconciled practice-only requirements; non-specified timeouts, operational targets, and error-body schemas remain Not Found. |
 | 2 Architecture | Architect | Draft — awaiting human approval | — | — | Updated against approved practice requirements; review has not resumed. Numeric timeouts, operational targets, error-body schemas, and non-customer status remain Not Found. |
 | 2 Architecture | Architect | Approved | 4ecc576 | Human | Human approved revised practice architecture; unresolved decisions remain Not Found and are subject to independent design review. |
+| 3 Design Review | Design Reviewer | Draft — Blocked (DR-1) | — | — | Independent re-review after Architect feedback loop. Principal role/customer identity mapping remains unresolved; DR-2/DR-4 are Major. No planning; see docs/sdlc/design-review.md. |
+| 2 Architecture | Architect | Draft — revised for DR-1 | — | — | Updated in the Stage 3 blocker loop; awaits future review/gate. |
+| 3 Design Review | Design Reviewer | Draft — Blocked (DR-1 through DR-4 remain open) | — | Human | Human chose Not Found for the four contracts; resolution recorded in docs/sdlc/design-review.md. No planning permitted. |
+| 1 Requirements | Requirements Analyst | In progress — Round 2 (FINALIZE) | — | — | Human accepted intake defaults and explicitly authorized replacing only docs/sdlc/requirements.md with a Draft; see docs/sdlc/qa-log.md. |
+| 1 Requirements | Requirements Analyst | Approved | pending | Human | Human approved the reconciled requirements artifact for EPMCDMETST-77213. |
+| 2 Architecture | Architect | Pending | — | — | Awaiting Stage 1 commit and architecture invocation. |
+| 3 Design Review | Design Reviewer | Pending | — | — | — |
+| 4 Implementation Plan | Implementation Planner | Pending | — | — | — |
+| 5 Implementation | Implementer | Pending | — | — | — |
+| 6 Code Review | Code Reviewer | Pending | — | — | — |
+| 7 Verification | Verifier | Pending | — | — | — |
+| 8 Pull Request | PR Author | Pending | — | — | — |
