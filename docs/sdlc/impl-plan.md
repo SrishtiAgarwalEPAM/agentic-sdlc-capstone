@@ -47,7 +47,7 @@ Dependencies below are strict: each task appears only after every task in **Depe
 
 | Name | Pinned version | Type | Reason | Manifest change |
 |---|---|---|---|---|
-| `requests` | `==2.32.5` | Runtime | Story-mandated GitHub REST HTTP client, approved by FR-17/NFR-8. | Add to `requirements.txt`. |
+| `requests` | `==2.33.0` | Runtime | Story-mandated GitHub REST HTTP client, updated to the human-approved audited version under FR-17/NFR-8. | Add to `requirements.txt`. |
 | `pytest` | `==8.4.1` | Test | Run the automated suite; no real network via mocks. | Add to `requirements-dev.txt`. |
 | `pytest-cov` | `==6.2.1` | Test | Enforce the 90% coverage gate. | Add to `requirements-dev.txt`. |
 | `pip-audit` | `==2.9.0` | Audit | Audit the pinned runtime dependency for FR-17/NFR-8. | Add to `requirements-dev.txt`. |
@@ -82,9 +82,16 @@ Topological order is enforced by the **Depends on** column: T-1 → T-2/T-4/T-6;
 
 ## Task status
 
+- T-1: Complete
+- T-2: Complete
+- T-3: Complete
+- T-4: Complete
+- T-5: Complete
 - T-6: Complete
 - T-7: Complete
 - T-8: Complete
+- T-9: Complete
+- T-10: Complete — pinned requests 2.33.0 audit passed
 
 ## Open questions
 
