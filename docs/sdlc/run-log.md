@@ -11,6 +11,8 @@
 | 6 Code Review | Code Reviewer | Pending | — | — | — |
 | 7 Verification | Verifier | Pending | — | — | — |
 | 8 Pull Request | PR Author | Pending | — | — | — |
+| 4 Implementation Plan | Implementation Planner | Approved | pending | Human | Human approval was complete through Stage 4; artifact status set to Approved before resuming Stage 5. |
+| 5 Implementation | Implementer | In progress | — | — | Implementing T-1 through T-10 test-first in dependency order. |
 | 1 Requirements | Requirements Analyst | Draft — reconciled | — | — | Preserved confirmed policy retrieval behavior; proposed HTTP/store contracts remain unapproved and were not added as requirements. |
 | 3 Design Review | Design Reviewer | Draft — Blocked / Stopped at Stage 3 | — | Human | Human decision: keep all unresolved contracts at Not Found; HTTP and authoritative-store/field-integrity contracts require respective owner approval; no planning or implementation permitted; artifact: docs/sdlc/design-review.md |
 | 1 Requirements | Requirements Analyst | Approved | 3aab96c | Human | Human approved the reconciled requirements artifact; unresolved contracts remain Not Found. |
