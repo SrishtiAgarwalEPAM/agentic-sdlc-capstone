@@ -15,6 +15,9 @@
 | 5 Implementation | Implementer | Approved — T-1 complete | 8836854 | Human | T-1 approved by human; test-first implementation passed: 2 tests, 100% coverage, `python -m pytest`. Continuing T-2 through T-10. |
 | 5 Implementation | Implementer | Approved — T-2 complete | 79d5d37 | Human | Human approved T-2. Added CLI validation and exit mapping. Test-first implementation passed: 39 tests, 93.59% coverage, `python -m pytest`. Continuing T-3 onward. |
 | 5 Implementation | Implementer | Approved — T-3 complete | bcc740d | Human | Human approved T-3. Implemented the bounded GitHub REST client and error classification. Test-first implementation passed: 64 tests, 92.89% coverage, `python -m pytest`. Continuing T-4 onward. |
+| 5 Implementation | Implementer | T-4 complete — awaiting human gate | 1ac97c5 | Human | Implemented README redaction and sensitive-file detection. Test-first implementation passed: 117 tests, 93.60% coverage, `python -m pytest`. No real network tests. |
+| 5 Implementation | Implementer | Approved — T-4 complete | 1ac97c5 | Human | Human approved T-4. Continuing implementation with T-5 onward. |
+| 5 Implementation | Implementer | T-5 complete — awaiting human gate | a039463 | Human | Implemented snapshot collection and health inventory. Test-first implementation passed: 125 tests, 93.15% coverage, `python -m pytest`. Awaiting human gate before T-6. |
 | 1 Requirements | Requirements Analyst | Draft — reconciled | — | — | Preserved confirmed policy retrieval behavior; proposed HTTP/store contracts remain unapproved and were not added as requirements. |
 | 3 Design Review | Design Reviewer | Draft — Blocked / Stopped at Stage 3 | — | Human | Human decision: keep all unresolved contracts at Not Found; HTTP and authoritative-store/field-integrity contracts require respective owner approval; no planning or implementation permitted; artifact: docs/sdlc/design-review.md |
 | 1 Requirements | Requirements Analyst | Approved | 3aab96c | Human | Human approved the reconciled requirements artifact; unresolved contracts remain Not Found. |
@@ -37,3 +40,7 @@
 | 6 Code Review | Code Reviewer | Pending | — | — | — |
 | 7 Verification | Verifier | Pending | — | — | — |
 | 8 Pull Request | PR Author | Pending | — | — | — |
+| 5 Implementation | Implementer | Approved — T-5 complete | a039463 | Human | Human approved T-5. Continuing implementation with T-6 onward. |
+| 5 Implementation | Implementer | T-6 complete — awaiting human gate | a500aa4 | Human | Implemented direct dependency parsing for requirements.txt and package.json runtime dependencies. `python -m pytest`: 135 passed, 91.50% coverage. Awaiting human gate before T-7. |
+| 5 Implementation | Implementer | T-7 complete — awaiting human gate | 5f9c7b1 | Human | Implemented deterministic release and commit normalization. `python -m pytest`: 143 passed, 90.21% coverage. Awaiting human gate before T-8. |
+| 5 Implementation | Implementer | Approved — T-7 complete | 5f9c7b1 | Human | Human approved T-7. Continuing implementation with T-8 onward. |
