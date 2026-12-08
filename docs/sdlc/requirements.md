@@ -4,19 +4,25 @@ Status: Approved
 Produced by: Requirements Analyst
 Inputs: Jira story EPMCDMETST-77213
 
+## State reconciliation
+
+This artifact preserves the approved confirmed behavior previously recorded for the Requirements stage. A later Change Requested state concerned proposed HTTP and store contracts; proposals are not treated as confirmed requirements. The requirements remain pending reconciliation until owner-approved contracts are incorporated.
+
 ## Story Summary
 
 The Insurance Policy Management API shall allow customers to retrieve insurance policy details by policy ID. A valid existing policy ID shall return HTTP 200 with policy information. Invalid or missing policy IDs shall produce HTTP 404 or HTTP 400 respectively.
 
 **Source:** Jira story [EPMCDMETST-77213](https://jiraeu.epam.com/browse/EPMCDMETST-77213), priority High, status Open.
 
-## Goals
+## Goals / Non-goals
+
+### Goals
 
 - Enable retrieval of insurance policy details through the Insurance Policy Management API.
 - Return a clear HTTP success or failure status for policy retrieval attempts.
 - Return the policy fields associated with the requested policy ID.
 
-## Non-goals
+### Non-goals
 
 - Creating, updating, or deleting insurance policies.
 - Requiring authentication or verifying that the requester owns or matches the policy customer.
