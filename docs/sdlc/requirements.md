@@ -1,92 +1,87 @@
 # Requirements — EPMCDMETST-77213
 
 Status: Approved
-Produced by: Requirements Analyst
-Inputs: Jira story EPMCDMETST-77213
 
-## State reconciliation
+## Story summary
 
-This artifact preserves the approved confirmed behavior previously recorded for the Requirements stage. A later Change Requested state concerned proposed HTTP and store contracts; proposals are not treated as confirmed requirements. The requirements remain pending reconciliation until owner-approved contracts are incorporated.
-
-## Story Summary
-
-The Insurance Policy Management API shall allow customers to retrieve insurance policy details by policy ID. A valid existing policy ID shall return HTTP 200 with policy information. Invalid or missing policy IDs shall produce HTTP 404 or HTTP 400 respectively.
-
-**Source:** Jira story [EPMCDMETST-77213](https://jiraeu.epam.com/browse/EPMCDMETST-77213), priority High, status Open.
+For this practice exercise, provide an authenticated customer-facing policy retrieval API. A customer submits a policy ID to `GET /api/v1/policies`; the service returns the matching policy if it exists and the authenticated customer is authorized to access it. The supplied human story input is authoritative for this exercise and supersedes conflicting statements in the previous version of this document and the existing QA log. These are approved practice assumptions, not verified production facts.
 
 ## Goals / Non-goals
 
 ### Goals
 
-- Enable retrieval of insurance policy details through the Insurance Policy Management API.
-- Return a clear HTTP success or failure status for policy retrieval attempts.
-- Return the policy fields associated with the requested policy ID.
+- Retrieve the exact insurance policy record identified by a policy ID.
+- Return the specified policy fields for an existing policy when the requester is authorized.
+- Apply the supplied validation, authentication, authorization, and error-status rules.
 
 ### Non-goals
 
-- Creating, updating, or deleting insurance policies.
-- Requiring authentication or verifying that the requester owns or matches the policy customer.
-- Defining endpoint technology, policy storage, or external system integration.
+- Creating, updating, or deleting policies.
+- Defining additional response-body schemas, numeric timeout values, operational targets, or behavior beyond the supplied story input.
+- Treating any practice assumption in this document as a verified production fact.
 
-## Functional Requirements
+## Functional requirements
 
-- **FR-1:** The API shall accept a policy ID retrieval request and return policy details when the supplied ID identifies an existing policy.
-- **FR-2:** The API shall return HTTP 200 with policy information for a valid existing policy ID.
-- **FR-3:** The API shall return HTTP 400 when no policy ID is supplied.
-- **FR-4:** The API shall return HTTP 404 when the supplied policy ID is malformed or does not identify an existing policy.
-- **FR-5:** A successful response shall include policy ID, customer ID, policy type, coverage amount, premium amount, policy status, start date, and expiry date.
-- **FR-6:** The returned policy details shall correspond to the policy identified by the requested policy ID.
-- **FR-7:** The retrieval endpoint shall not require caller authentication and shall not verify that the caller's customer ID matches the policy's customer ID.
+- **FR-1:** The API shall expose policy retrieval as `GET /api/v1/policies`, using the mandatory `policyId` query parameter and `application/json`.
+- **FR-2:** The API shall accept a `policyId` only when it matches exactly `POL` followed by eight digits.
+- **FR-3:** The API shall return HTTP 400 when `policyId` is missing, blank, or malformed.
+- **FR-4:** For a well-formed `policyId` that does not identify an existing policy, the API shall return HTTP 404.
+- **FR-5:** For an existing policy and an authorized requester, the API shall return HTTP 200 with the exact policy record identified by the requested ID.
+- **FR-6:** A successful response shall contain these fields and types: `policyId` (String), `customerId` (String), `policyType` (String), `coverageAmount` (Decimal, INR), `premiumAmount` (Decimal, INR), `policyStatus` (String), `startDate` (String, `YYYY-MM-DD`), and `expiryDate` (String, `YYYY-MM-DD`).
+- **FR-7:** Policy information shall be sourced from the `insurance_policies` relational database table, looked up by its unique `policy_id`, with columns mapped to the specified response fields.
+- **FR-8:** The API shall verify that the authenticated customer is authorized to access the requested policy. An authenticated customer requesting another customer's policy shall receive HTTP 403.
+- **FR-9:** The API shall return HTTP 401 when authentication is missing or invalid.
+- **FR-10:** Access shall be limited to customers. The supplied input does not specify the response status for an authenticated non-customer; see Open questions.
+- **FR-11:** The API shall return HTTP 503 when the database is unavailable, HTTP 504 when policy lookup times out, and HTTP 500 for an unexpected error.
+- **FR-12:** The API shall retry a transient database read failure once.
 
-## Non-Functional Requirements
+## Non-functional requirements
 
-- **NFR-1:** The API shall expose the retrieval behavior over HTTP. The exact protocol details are `Not Found`.
-- **NFR-2:** Response field data types and formats shall be `Not Found` until an approved schema is provided.
-- **NFR-3:** Performance, availability, reliability, and capacity targets shall be `Not Found` until approved service targets are provided.
-- **NFR-4:** Security controls shall not contradict the confirmed unauthenticated, policy-ID-only access model. Authentication and ownership authorization are out of scope.
-- **NFR-5:** Missing or unknown operational configuration shall be represented or documented as `Not Found`; it shall not be invented.
+- **NFR-1 — Security:** Deployment shall be behind an API gateway, HTTPS shall be mandatory, and authentication shall use an OAuth 2.0 Bearer token. The API shall enforce customer-only access and policy ownership authorization. Missing or invalid authentication shall result in HTTP 401; cross-customer policy access shall result in HTTP 403.
+- **NFR-2 — Security / error disclosure:** Error responses shall not expose database details or stack traces. Error-body schemas are `Not Found`.
+- **NFR-3 — Reliability:** A transient database read failure shall be retried once. Database unavailability, lookup timeout, and unexpected errors shall be reported using the statuses specified in FR-11.
+- **NFR-4 — Performance:** Request and database timeouts shall be bounded. Numeric timeout values and performance targets are `Not Found`.
+- **NFR-5 — Maintainability:** Additional maintainability requirements or measurable targets are `Not Found`.
 
-## Acceptance Criteria
+## Acceptance criteria
 
-- **AC-1 (FR-2):** Given an existing policy with a valid policy ID, When a customer requests policy details, Then the API shall return HTTP 200 with policy information.
-- **AC-2 (FR-4):** Given a malformed policy ID, When a customer requests policy details, Then the API shall return HTTP 404.
-- **AC-3 (FR-4):** Given a well-formed policy ID that does not identify an existing policy, When a customer requests policy details, Then the API shall return HTTP 404.
-- **AC-4 (FR-3):** Given no policy ID in the retrieval request, When the request is submitted, Then the API shall return HTTP 400.
-- **AC-5 (FR-5):** Given a successful retrieval, When the policy details response is inspected, Then it shall include policy ID, customer ID, policy type, coverage amount, premium amount, policy status, start date, and expiry date.
-- **AC-6 (FR-6):** Given a valid policy ID, When policy details are returned, Then every returned policy field shall belong to the policy identified by that ID.
-- **AC-7 (FR-7):** Given an existing policy ID and no caller authentication, When policy details are requested, Then the API shall permit the retrieval without checking the caller's identity or policy ownership.
+- **AC-1 (FR-1, FR-2):** Given a request to `GET /api/v1/policies` with a `policyId` matching `POL` followed by exactly eight digits, When the request is submitted, Then the API shall process the request as an `application/json` policy retrieval request.
+- **AC-2 (FR-3):** Given a request with a missing or blank `policyId`, When the request is submitted, Then the API shall return HTTP 400.
+- **AC-3 (FR-2, FR-3):** Given a `policyId` that does not match exactly `POL` followed by eight digits, When the request is submitted, Then the API shall return HTTP 400.
+- **AC-4 (FR-4):** Given a well-formed `policyId` with no matching policy, When an authorized customer submits the request, Then the API shall return HTTP 404.
+- **AC-5 (FR-5, FR-6, FR-7):** Given an existing policy whose owner is the authenticated customer, When the customer requests that policy using its ID, Then the API shall return HTTP 200 with the exact matching record and all specified response fields, types, currency units, and date formats.
+- **AC-6 (FR-8):** Given an authenticated customer and an existing policy belonging to a different customer, When the customer requests that policy, Then the API shall return HTTP 403.
+- **AC-7 (FR-9, NFR-1):** Given a request with missing or invalid authentication, When the request is submitted, Then the API shall return HTTP 401.
+- **AC-8 (FR-11, NFR-3):** Given that the database is unavailable, When a policy retrieval is attempted, Then the API shall return HTTP 503.
+- **AC-9 (FR-11, NFR-4):** Given that policy lookup exceeds its bounded timeout, When the lookup times out, Then the API shall return HTTP 504.
+- **AC-10 (FR-11, NFR-2):** Given an unexpected error during policy retrieval, When the API responds, Then it shall return HTTP 500 without database details or stack traces in the response.
+- **AC-11 (FR-12, NFR-3):** Given a transient database read failure, When the API handles the failure, Then it shall make one retry of the read.
+- **AC-12 (FR-10):** Given an authenticated non-customer, When that person requests a policy, Then access shall be denied; the response status is `Not Found`.
+- **AC-13 (NFR-1):** Given a policy retrieval request, When it is served, Then deployment shall be behind an API gateway, use HTTPS, and require an OAuth 2.0 Bearer token.
 
-## Business Rules
-
-- **BR-1:** A missing policy ID shall produce HTTP 400.
-- **BR-2:** A malformed policy ID or an ID with no matching policy shall produce HTTP 404.
-- **BR-3:** A valid existing policy ID shall produce HTTP 200.
-- **BR-4:** Possession of the policy ID shall be sufficient for retrieval; caller authentication and customer-ID matching shall not be required.
-
-## Q&A Log
+## Q&A log
 
 | Question | Answer |
 |---|---|
-| Is access limited to an authenticated customer retrieving their own policy? | No. Access is unauthenticated and policy ID alone is sufficient; no customer-ownership check is required. |
-| What is the exact HTTP endpoint contract? | `Not Found` |
-| What policy ID syntax applies? | `Not Found`; malformed and unmatched IDs both return 404. |
-| What types and formats apply to response fields? | `Not Found` |
-| What authoritative system supplies policy data? | `Not Found` |
-| What performance, availability, reliability, and capacity targets apply? | `Not Found` |
-| What error response bodies apply? | `Not Found`; preserve status-code requirements only. |
+| What endpoint and request contract apply? | For this practice exercise: `GET /api/v1/policies`, mandatory `policyId` query parameter, `application/json`. |
+| What policy ID format and validation statuses apply? | Exactly `POL` plus eight digits. Missing, blank, or malformed IDs return 400; a well-formed nonexistent ID returns 404. |
+| What are the success response fields and formats? | `policyId` String; `customerId` String; `policyType` String; `coverageAmount` Decimal (INR); `premiumAmount` Decimal (INR); `policyStatus` String; `startDate` String (`YYYY-MM-DD`); `expiryDate` String (`YYYY-MM-DD`). |
+| What is the data source and retrieval rule? | For this practice exercise: relational table `insurance_policies`, lookup by unique `policy_id`, return the exact record, map columns to response fields, and verify ownership. |
+| What authentication and authorization apply? | HTTPS behind an API gateway; OAuth 2.0 Bearer authentication; customer-only access. Missing/invalid authentication returns 401; an authenticated customer accessing another customer's policy returns 403. |
+| What database and unexpected-error behavior applies? | Database unavailable: 503; lookup timeout: 504; unexpected error: 500; retry transient read failure once; do not expose database details or stack traces. |
+| What numeric timeout values, error-body schemas, or operational targets apply? | `Not Found`; do not infer values or schemas. Request and database timeouts must be bounded. |
+| Are prior Q&A answers that conflict with this story still applicable? | No. They are superseded for this practice exercise only; the new inputs are approved practice assumptions, not verified production facts. |
 
 ## Assumptions
 
-- The policy ID is supplied as part of a retrieval request, but the request parameter name and representation are `Not Found`.
-- The Jira invalid-ID requirement encompasses malformed IDs and IDs with no matching policy.
-- HTTP 400 and 404 responses do not require a response body unless a later approved contract specifies one.
-- No additional functional requirements are assumed beyond the Jira story and confirmed clarifications.
+- The human-supplied story input in the prompt is the complete authoritative source for this practice exercise and supersedes conflicting prior requirements and Q&A answers only for this exercise.
+- The endpoint's `application/json` contract applies to the retrieval API; error-body schemas remain `Not Found`.
+- “Customer-only access” means non-customers must be denied. The exact status for an authenticated non-customer is not supplied and is not inferred.
+- Numeric timeout values, response error-body schemas, operational targets, and any other unspecified scope remain `Not Found`.
+- These practice assumptions are not verified production facts.
 
-## Open Questions
+## Open questions
 
-- **OQ-1:** What is the exact HTTP method, path, request parameter name, and success/error response schema?
-- **OQ-2:** What syntax, format, or validation rule defines a valid policy ID?
-- **OQ-3:** What data types and formats are required for customer ID, policy type, coverage amount, premium amount, policy status, start date, and expiry date?
-- **OQ-4:** What authoritative system or service supplies policy data, and what field mappings apply?
-- **OQ-5:** What measurable performance, availability, reliability, and capacity targets apply?
-- **OQ-6:** What response bodies, if any, are required for HTTP 400, HTTP 404, and other failure statuses?
+- What status code should be returned to an authenticated non-customer, if such a request reaches the API?
+- What numeric bounds apply to request and database timeouts?
+- What error response-body schemas and measurable operational/performance targets, if any, are required?
