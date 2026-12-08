@@ -1,9 +1,6 @@
 """Module entry point for repodoc."""
 
-
-def main() -> int:
-    """Start the package placeholder without network I/O."""
-    return 0
+from .cli import main
 
 
 if __name__ == "__main__":
