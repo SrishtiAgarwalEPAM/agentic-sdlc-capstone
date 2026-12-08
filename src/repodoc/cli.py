@@ -3,10 +3,19 @@
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from collections.abc import Sequence
 from pathlib import Path
+
+from .activity import normalize_commits_with_warnings, normalize_release_with_warnings
+from .client import GitHubClient
+from .collector import SnapshotCollector
+from .errors import NetworkError, OptionalDataError, RateLimitError, RepositoryUnavailableError
+from .manifests import parse_dependencies
+from .render import render_markdown
+from .writer import write_markdown
 
 
 EXIT_SUCCESS = 0
@@ -55,8 +64,8 @@ def validate_output_path(output: str | Path) -> bool:
 def build_parser() -> argparse.ArgumentParser:
     """Build the command-line argument parser."""
     parser = argparse.ArgumentParser(prog="python -m repodoc")
-    parser.add_argument("slug", nargs="?", help="Repository as OWNER/NAME")
-    parser.add_argument("--output", default="report.md", help="Markdown output path")
+    parser.add_argument("slug", help="Repository as OWNER/NAME")
+    parser.add_argument("--output", default="REPO_SNAPSHOT.md", help="Markdown output path")
     parser.add_argument("--max-deps", type=int, default=20, help="Maximum dependencies")
     return parser
 
@@ -81,7 +90,7 @@ def map_exit_status(outcome: str) -> int:
 
 
 def run(argv: Sequence[str] | None = None) -> int:
-    """Validate CLI input and return the T-2 boundary exit status."""
+    """Validate input, collect a bounded report, and write it locally."""
     parser = build_parser()
     try:
         args = parser.parse_args(argv)
@@ -101,7 +110,66 @@ def run(argv: Sequence[str] | None = None) -> int:
         print("Invalid output path.", file=sys.stderr)
         return EXIT_WRITE
 
-    # HTTP, collection, rendering, and writing start in later implementation tasks.
+    owner, repo = args.slug.split("/", 1)
+    client = GitHubClient(token=os.environ.get("GITHUB_TOKEN"))
+    collector = SnapshotCollector(client)
+
+    try:
+        snapshot = collector.collect(owner, repo)
+    except (RepositoryUnavailableError, OptionalDataError):
+        print("Repository is unavailable.", file=sys.stderr)
+        return EXIT_FATAL
+    except RateLimitError:
+        print("GitHub rate limit reached. Retry later.", file=sys.stderr)
+        return EXIT_RETRY
+    except NetworkError:
+        print("GitHub network request failed. Retry later.", file=sys.stderr)
+        return EXIT_RETRY
+
+    release_payload = getattr(snapshot, "release", None)
+    normalized_release, release_warnings = normalize_release_with_warnings(release_payload)
+    snapshot.release = normalized_release
+    snapshot.warnings.extend(release_warnings)
+
+    commits_payload = getattr(snapshot, "commits", [])
+    normalized_commits, commit_warnings = normalize_commits_with_warnings(commits_payload)
+    snapshot.commits = normalized_commits
+    snapshot.warnings.extend(commit_warnings)
+
+    requirements_text: str | None = None
+    package_payload: object | None = None
+    health = getattr(snapshot, "health", None)
+    manifest_state = getattr(health, "dependency_manifest", "missing")
+
+    if manifest_state == "present":
+        try:
+            requirements_text = client.get_requirements(owner, repo, snapshot.metadata.get("default_branch", ""))
+        except OptionalDataError:
+            requirements_text = None
+            snapshot.warnings.append("requirements.txt is unavailable")
+
+        try:
+            package_payload = client.get_package_json(
+                owner,
+                repo,
+                snapshot.metadata.get("default_branch_sha")
+                or snapshot.metadata.get("default_branch", ""),
+            )
+        except OptionalDataError:
+            package_payload = None
+            snapshot.warnings.append("package.json is unavailable")
+
+    dependencies, manifest_warnings = parse_dependencies(
+        requirements_text,
+        package_payload,
+        args.max_deps,
+    )
+    snapshot.warnings.extend(manifest_warnings)
+
+    markdown = render_markdown(snapshot, dependencies, args.max_deps)
+    if not write_markdown(args.output, markdown):
+        print("Unable to write the report.", file=sys.stderr)
+        return EXIT_WRITE
     return EXIT_SUCCESS
 
 

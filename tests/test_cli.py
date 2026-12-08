@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 import pytest
 
@@ -17,6 +18,7 @@ from repodoc.cli import (
     parse_args,
     run,
 )
+from repodoc.models import HealthInventory, Snapshot
 
 
 def test_parse_args_uses_default_max_deps() -> None:
@@ -24,6 +26,12 @@ def test_parse_args_uses_default_max_deps() -> None:
     args = parse_args(["owner/repo", "--output", "report.md"])
     assert args.max_deps == 20
     assert args.output == "report.md"
+
+
+def test_parse_args_uses_default_output_filename() -> None:
+    """The omitted output path defaults to REPO_SNAPSHOT.md (AC-1)."""
+    args = parse_args(["owner/repo"])
+    assert args.output == "REPO_SNAPSHOT.md"
 
 
 def test_malformed_slug_returns_fatal_without_request() -> None:
@@ -63,15 +71,39 @@ def test_exit_mapping(outcome: str, expected: int) -> None:
     assert map_exit_status(outcome) == expected
 
 
-def test_no_arguments_is_a_safe_startup() -> None:
-    """Invoking the module with no arguments remains safe (T-1)."""
-    assert run([]) == EXIT_SUCCESS
-    assert main([]) == EXIT_SUCCESS
+def test_no_arguments_is_invalid_and_makes_no_request() -> None:
+    """A missing required repository slug exits fatally without HTTP (CR-1, AC-3)."""
+    with patch("repodoc.cli.GitHubClient") as client, patch(
+        "repodoc.cli.SnapshotCollector"
+    ) as collector:
+        assert run([]) == EXIT_FATAL
+        assert main([]) == EXIT_FATAL
+    client.assert_not_called()
+    collector.assert_not_called()
 
 
-def test_valid_invocation_reaches_success_boundary() -> None:
-    """Valid T-2 input reaches the implementation boundary with status 0."""
-    assert run(["owner/repo", "--output", "report.md", "--max-deps", "20"]) == EXIT_SUCCESS
+def test_valid_invocation_reaches_success_boundary(tmp_path: Path) -> None:
+    """A valid invocation writes a report when collection is mocked (AC-1)."""
+    output = tmp_path / "report.md"
+    collector = Mock()
+    collector.collect.return_value = Snapshot(
+        metadata={
+            "full_name": "owner/repo",
+            "description": "Example repository",
+            "html_url": "https://example.invalid/owner/repo",
+        },
+        health=HealthInventory(),
+    )
+
+    with patch("repodoc.cli.GitHubClient", return_value=Mock()), patch(
+        "repodoc.cli.SnapshotCollector", return_value=collector
+    ):
+        status = run(["owner/repo", "--output", str(output), "--max-deps", "20"])
+
+    assert status == EXIT_SUCCESS
+    assert output.is_file()
+    assert "Repository Snapshot" in output.read_text(encoding="utf-8")
+    collector.collect.assert_called_once_with("owner", "repo")
 
 
 def test_invalid_integer_argument_maps_to_fatal() -> None:

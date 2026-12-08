@@ -15,8 +15,8 @@ def test_package_import_succeeds() -> None:
     assert repodoc.__version__ == "0.1.0"
 
 
-def test_module_starts_without_network() -> None:
-    """python -m repodoc starts successfully without making a request."""
+def test_module_missing_slug_is_fatal_without_network() -> None:
+    """python -m repodoc without a slug exits 2 without making a request (CR-1)."""
     src = Path(__file__).resolve().parents[1] / "src"
     env = os.environ.copy()
     env["PYTHONPATH"] = str(src)
@@ -28,4 +28,4 @@ def test_module_starts_without_network() -> None:
         env=env,
     )
 
-    assert result.returncode == 0
+    assert result.returncode == 2
