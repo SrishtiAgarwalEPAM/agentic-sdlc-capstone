@@ -44,3 +44,4 @@
 | 5 Implementation | Implementer | T-6 complete — awaiting human gate | a500aa4 | Human | Implemented direct dependency parsing for requirements.txt and package.json runtime dependencies. `python -m pytest`: 135 passed, 91.50% coverage. Awaiting human gate before T-7. |
 | 5 Implementation | Implementer | T-7 complete — awaiting human gate | 5f9c7b1 | Human | Implemented deterministic release and commit normalization. `python -m pytest`: 143 passed, 90.21% coverage. Awaiting human gate before T-8. |
 | 5 Implementation | Implementer | Approved — T-7 complete | 5f9c7b1 | Human | Human approved T-7. Continuing implementation with T-8 onward. |
+| 5 Implementation | Implementer | T-8 complete — awaiting human gate | 1d81797 | Human | Implemented deterministic Markdown rendering and file writing. `python -m pytest`: 149 passed, 91.41% coverage. Awaiting human gate before T-9. |
