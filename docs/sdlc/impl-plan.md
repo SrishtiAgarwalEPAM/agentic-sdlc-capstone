@@ -83,6 +83,7 @@ Topological order is enforced by the **Depends on** column: T-1 → T-2/T-4/T-6;
 ## Task status
 
 - T-6: Complete
+- T-7: Complete
 
 ## Open questions
 
