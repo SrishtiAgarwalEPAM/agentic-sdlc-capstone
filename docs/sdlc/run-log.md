@@ -18,3 +18,5 @@
 | 2 Architecture | Architect | Draft — awaiting human approval | — | — | Updated in response to design-review findings; Stage 3 re-review still has DR-1/DR-2 Blockers. |
 | 1 Requirements | Requirements Analyst | Draft — awaiting human approval | — | — | Reconciled to human-supplied practice-only contracts; supersedes conflicting prior requirements for this exercise. Downstream artifacts not yet updated. |
 | 1 Requirements | Requirements Analyst | Approved | 04da671 | Human | Human approved reconciled practice-only requirements; non-specified timeouts, operational targets, and error-body schemas remain Not Found. |
+| 2 Architecture | Architect | Draft — awaiting human approval | — | — | Updated against approved practice requirements; review has not resumed. Numeric timeouts, operational targets, error-body schemas, and non-customer status remain Not Found. |
+| 2 Architecture | Architect | Approved | pending | Human | Human approved revised practice architecture; unresolved decisions remain Not Found and are subject to independent design review. |
