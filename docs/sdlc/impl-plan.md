@@ -80,6 +80,10 @@ No framework, persistence, cloning, or transitive dependency-resolution package 
 
 Topological order is enforced by the **Depends on** column: T-1 → T-2/T-4/T-6; T-3 follows T-2; T-5 follows T-2/T-3/T-4; T-7 follows T-3/T-5; T-8 follows T-4/T-5/T-6/T-7; T-9 follows T-8 and all direct prerequisites; T-10 follows T-9. This graph contains no dependency cycle.
 
+## Task status
+
+- T-6: Complete
+
 ## Open questions
 
 - None for implementation; the approved architecture supplies the fixed endpoint/budget plan and the design review supplies the remaining implementation decisions.
