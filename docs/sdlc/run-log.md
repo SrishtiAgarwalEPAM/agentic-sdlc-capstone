@@ -27,7 +27,7 @@
 | 1 Requirements | Requirements Analyst | Approved | 17f001e | Human | Human approved the reconciled requirements artifact for EPMCDMETST-77213. |
 | 2 Architecture | Architect | Draft — awaiting human approval | — | — | Architecture produced; GitHub request-category accounting remains a human decision. Artifact: docs/sdlc/architecture.md |
 | 2 Architecture | Architect | Approved | 1225a93 | Human | Human approved the architecture with the explicit split: no more than six API calls plus no more than two content fetches per run. |
-| 3 Design Review | Design Reviewer | Pending | — | — | — |
+| 3 Design Review | Design Reviewer | Approved | a6631c4 | Human | Human approved the design review; artifact: docs/sdlc/design-review.md |
 | 4 Implementation Plan | Implementation Planner | Pending | — | — | — |
 | 5 Implementation | Implementer | Pending | — | — | — |
 | 6 Code Review | Code Reviewer | Pending | — | — | — |
