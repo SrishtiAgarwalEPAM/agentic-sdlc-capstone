@@ -12,3 +12,4 @@
 | 7 Verification | Verifier | Pending | — | — | — |
 | 8 Pull Request | PR Author | Pending | — | — | — |
 | 1 Requirements | Requirements Analyst | Draft — reconciled | — | — | Preserved confirmed policy retrieval behavior; proposed HTTP/store contracts remain unapproved and were not added as requirements. |
+| 3 Design Review | Design Reviewer | Draft — Blocked / Stopped at Stage 3 | — | Human | Human decision: keep all unresolved contracts at Not Found; HTTP and authoritative-store/field-integrity contracts require respective owner approval; no planning or implementation permitted; artifact: docs/sdlc/design-review.md |
