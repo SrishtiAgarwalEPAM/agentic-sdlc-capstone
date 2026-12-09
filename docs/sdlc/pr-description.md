@@ -73,7 +73,7 @@ src\repodoc\render.py         98      4    96%   23, 29, 44, 81
 src\repodoc\writer.py         15      0   100%
 TOTAL                        726     61    92%
 Required test coverage of 90% reached. Total coverage: 91.60%
-============================= 164 passed in 1.92s ============================= 
+============================= 164 passed in 1.92s =============================
 ```
 
 Exit code: `0`
