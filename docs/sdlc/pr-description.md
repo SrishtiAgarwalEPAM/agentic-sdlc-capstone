@@ -1,4 +1,6 @@
-# Pull Request: EPMCDMETST-77213
+# EPMCDMETST-77213: Repository documentation snapshot CLI
+
+Status: Approved
 
 ## Summary
 
