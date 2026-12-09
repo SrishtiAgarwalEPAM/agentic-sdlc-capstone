@@ -34,3 +34,16 @@
 | Artifact-chain handling | May Stage 1 replace the existing Approved `docs/sdlc/requirements.md` with the requirements for this Jira story? | Stop and obtain explicit confirmation before replacing an Approved artifact | Yes. Human explicitly authorized replacing this file with a Draft for EPMCDMETST-77213. No other Approved artifact is authorized for replacement. |
 | Architecture handoff — Round 1 | How should GitHub request-category accounting work for README and manifest content: are `/readme` and `/contents/*` calls API calls or two separate content fetches, and how can README plus both manifests fit within the stated limits? | No assumption may be added; preserve the request-budget ambiguity as `Not Found` until the human answers | Pending human answer. |
 | Architecture approval — explicit split | The architecture must enforce the human-approved request limit, with no more than six API calls plus no more than two content fetches per run. | Use the explicit split: no more than six API calls plus no more than two content fetches per run. | Approved by human. |
+| Stage 5 — T-10 dependency audit | Should pinned `requests==2.32.5` be updated to `requests==2.33.0`, including the T-10 dependency record, after `pip-audit` reported PYSEC-2026-2275? | Pending human answer. | Pending human answer. |
+
+## Stage 5 — Round 1
+
+| Question | Human answer |
+|---|---|
+| T-1 requires tests for package import and `python -m repodoc` startup, but its **Files touched** list does not include any pytest test module—only `tests/conftest.py`. The plan also requires each task’s tests to be written first, while prohibiting test changes outside that task’s file list. A test module is needed to satisfy both requirements without hiding test behavior in pytest configuration. May T-1 add a test file such as `tests/test_package.py` to its allowed files, or is another method preferred? | Approved: allow `tests/test_package.py` as part of T-1. |
+
+## Stage 5 — T-9 Gate
+
+| Question | Proposed default | Human answer |
+|---|---|---|
+| T-9 implementation passes its focused tests and coverage gate, but `tests/test_cli.py::test_valid_invocation_reaches_success_boundary` expects status 0 without mocked network I/O and now observes status 2. May T-9 add a narrow mock update to `tests/test_cli.py`, even though that file is outside the T-9 files list? | Pending human answer. | Fix the stale `tests/test_cli.py` expectation to match T-9 mocked network behavior; rerun `python -m pytest` and coverage, then stop for the batch gate. |
