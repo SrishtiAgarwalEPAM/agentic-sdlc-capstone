@@ -1,0 +1,21 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "jira_pat",
+      "description": "EPAM Jira PAT",
+      "password": true
+    }
+  ],
+  "servers": {
+    "epam-jira": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["mcp-atlassian"],
+      "env": {
+        "JIRA_URL": "https://jiraeu.epam.com",
+        "JIRA_PERSONAL_TOKEN": "${input:jira_pat}"
+      }
+    }
+  }
+}

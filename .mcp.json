@@ -1,0 +1,16 @@
+
+{
+  "mcpServers": {
+    "epamJira": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["mcp-atlassian"],
+      "env": {
+        "JIRA_URL": "https://jiraeu.epam.com",
+        "JIRA_PERSONAL_TOKEN": "${EPAM_JIRA_PAT}",
+        "READ_ONLY_MODE": "true"
+      },
+      "tools": ["*"]
+    }
+  }
+}
